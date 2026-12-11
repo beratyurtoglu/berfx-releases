@@ -1,0 +1,30 @@
+# Creates a GitHub Release page whenever a new latest.json is pushed.
+# The auto-updater does not depend on this; it reads latest.json directly.
+name: Release page
+
+on:
+  push:
+    branches: [main]
+    paths: [latest.json]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create release from latest.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(jq -r .version latest.json)
+          TAG="v$VERSION"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists"; exit 0
+          fi
+          jq -r .notes latest.json > notes.md
+          printf '\n\n**Install:** download BerFX-%s.zip, unzip it and run the installer for your system.\n' "$VERSION" >> notes.md
+          gh release create "$TAG" "releases/BerFX-$VERSION.zip" latest.json \
+            --title "BerFX $VERSION" --notes-file notes.md --latest
