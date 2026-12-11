@@ -1,10 +1,10 @@
 {
   "name": "BerFX",
-  "version": "0.1.0",
-  "zip": "https://raw.githubusercontent.com/beratyurtoglu/berfx-releases/main/releases/BerFX-0.1.0.zip",
-  "sha256": "28e2c95f0b920e113bf8fc808594cf30e6147869e5bbf114dd37eedea49a78e9",
-  "size": 48813,
+  "version": "0.1.1",
+  "zip": "https://raw.githubusercontent.com/beratyurtoglu/berfx-releases/main/releases/BerFX-0.1.1.zip",
+  "sha256": "bd50b9fddb75f2546a08263cb5ef895aa2b653f8007fd7e6f47bc31c93d58009",
+  "size": 48932,
   "page": "https://github.com/beratyurtoglu/berfx-releases/releases/latest",
-  "notes": "- First prototype: 12 editable text animations (In / Out / Both), live preview, favorites, recents, auto-update.",
-  "published": "2026-12-11T10:06:43.736Z"
+  "notes": "- \"Create text\" keeps the new text inside the frame, also in vertical compositions.",
+  "published": "2026-12-11T10:15:05.254Z"
 }
